@@ -24,7 +24,8 @@ async function startServer() {
 
     app.use(express.static(distPath));
 
-    app.get("*", (req, res) => {
+    // SPA fallback
+    app.use((req, res) => {
       res.sendFile(path.join(distPath, "index.html"));
     });
   }
